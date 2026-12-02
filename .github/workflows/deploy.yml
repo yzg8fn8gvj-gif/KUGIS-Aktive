@@ -26,8 +26,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Refresh KuGiS calendar from Handball4all
-        run: node scripts/update-calendar.mjs
       - name: Refresh TB Gingen Bulls I data and calendar from DVOS
         continue-on-error: true
         run: node scripts/update-bulls-calendar.mjs
