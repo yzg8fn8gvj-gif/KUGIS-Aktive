@@ -1,5 +1,6 @@
-const CACHE = 'kugis-aktive-shell-v6';
+const CACHE = 'kugis-aktive-shell-permission-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const SHELL_PATHS = new Set(SHELL.map(path => new URL(path, self.registration.scope).pathname));
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
   self.skipWaiting();
@@ -11,7 +12,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/service/if_g_json.php')) return;
+  if (url.pathname.endsWith('.ics') || url.pathname.includes('calendar-config.json') || url.pathname.includes('/service/if_g_json.php')) return;
+  if (!SHELL_PATHS.has(url.pathname)) return;
   event.respondWith(fetch(event.request).then(response => {
     const copy = response.clone();
     caches.open(CACHE).then(cache => cache.put(event.request, copy));
