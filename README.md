@@ -1,28 +1,27 @@
-# KuGiS Handball – Web-App
+# KuGiS Aktive – Handball Web-App
 
-iPhone-freundliche Web-App für die fünf aktiven Mannschaften der KuGiS: Frauen 1, Frauen 2, Männer 1, Männer 2 und Männer 3. Jugendmannschaften sind nicht enthalten.
+Die App zeigt Spielplan, Ergebnisse und die Platzierung der jeweils ausgewählten KuGiS-Mannschaft. Die Datenquelle ist Handball4all.
 
-## Mannschaftswechsel
-Die Auswahl oben in der App lädt für jedes Team die eigene Handball4all-Liga. Die Zuordnungen und Liga-IDs liegen zentral in `calendar-config.json`.
+## Änderungen gemäß schriftlicher Freigabe von Handball4all
 
-Für einen Saisonwechsel werden dort die `leagueId`-Werte der fünf Mannschaften aktualisiert. Die App und die Kalender-Abonnement-Adressen bleiben bestehen.
+- Ausschließlich Spiele der ausgewählten KuGiS-Mannschaft werden angezeigt.
+- Die Tabelle zeigt nur die eigene Mannschaftszeile/Platzierung.
+- Pro Seitenaufruf erfolgt höchstens ein direkter, clientseitiger Abruf bei Handball4all.
+- Beim Wechsel der Mannschaft wird die Seite mit einem Team-Parameter neu geladen; damit beginnt ein neuer Seitenaufruf und es erfolgt genau ein Abruf.
+- Kein automatischer Hintergrundabruf oder wiederkehrender Timer.
+- Kein Proxy, Cloudflare Worker oder Drittanbieter-Fallback.
+- Keine dauerhafte Speicherung von Handball4all-Spiel- oder Tabellendaten.
+- Keine Spielberichtsauswertung, Spieler- oder Torschützenstatistik.
+- Kein eingebetteter Live-Ticker. Das Live-Center verlinkt auf den offiziellen Handball4all-Ergebnisdienst.
+- Kalender-Abos und die automatische Handball4all-Kalendergenerierung sind entfernt, da sie nicht Bestandteil der Freigabe sind.
+- Handball4all wird als Quelle genannt und verlinkt.
 
-## Kalender-Abos
-Jede aktive Mannschaft hat einen eigenen, dauerhaft gleichbleibenden iCalendar-Feed:
-- Frauen 1: `calendar.ics`
-- Frauen 2: `calendar-frauen2.ics`
-- Männer 1: `calendar-maenner1.ics`
-- Männer 2: `calendar-maenner2.ics`
-- Männer 3: `calendar-maenner3.ics`
+## Technische Hinweise
 
-GitHub Actions aktualisiert die Feeds stündlich aus Handball4all. Der Spielplan wird zusätzlich beim Öffnen der App aktualisiert.
+- `index.html`: App und einmaliger Browserabruf
+- `manifest.webmanifest`: Web-App-Installation
+- `sw.js`: Cache ausschließlich für statische App-Dateien; keine Sportdaten, Kalender oder Handball4all-Antworten werden gespeichert
+- GitHub Pages wird bei Änderungen an `main` veröffentlicht
+- Der direkte Abruf kann je nach Browser-/CORS-Konfiguration blockiert werden. In diesem Fall verweist die App auf den offiziellen Ergebnisdienst; es wird kein Proxy als Umgehung eingesetzt.
 
-## Veröffentlichung
-Die Website wird über GitHub Pages und den Workflow unter `.github/workflows/deploy.yml` veröffentlicht:
-https://yzg8fn8gvj-gif.github.io/KUGIS-Frauen-1/
-
-## Datenquelle
-Verband (ogId): 216  
-API: https://spo.handball4all.de/service/if_g_json.php
-
-Die Handball4all-Schnittstelle ist nicht offiziell dokumentiert und kann sich ändern. Die App zeigt nur tatsächlich gelieferte Daten.
+Die Genehmigung von Handball4all ist widerruflich und gilt längstens bis 30.06.2027. Bei Widerruf muss die Nutzung unverzüglich eingestellt werden.
