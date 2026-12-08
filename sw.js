@@ -1,5 +1,5 @@
-const CACHE = 'kugis-aktive-shell-permission-v8';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE = 'kugis-aktive-shell-permission-v9';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './kugis-handball-logo.jpg'];
 const SHELL_PATHS = new Set(SHELL.map(path => new URL(path, self.registration.scope).pathname));
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
